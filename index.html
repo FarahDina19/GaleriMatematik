@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galeri Matematik Interaktif · Pn. Farah Ardina</title>
+<meta name="description" content="Modul pembelajaran matematik interaktif untuk pelajar diploma TVET: CVA, 4 Aras, input formula dan jalan kerja penuh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#FFF7EC}
+a{color:#6A2FD1}a:hover{color:#24123F}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 10px 0 #24123F}
+.btn:hover{transform:translateY(-2px)}
+.chip:hover{transform:translateY(-1px)}
+</style>
+
+<style>
+body{margin:0}
+.m3d-btn:hover{transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Main"><div style="font-family: Nunito, system-ui, sans-serif; color: #24123F; background-color: #FFF7EC; background-image: radial-gradient(#E4D6FF 1.5px, transparent 1.5px); background-size: 28px 28px; min-height: 100%">
+
+<!-- NAV -->
+<header style="background: #FFFFFF; border-bottom: 3px solid #24123F">
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FFC93C; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 18px">FA</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 17px">Pn. Farah Ardina</span>
+<span style="font-size: 12px; font-weight: 600; color: #5B4B73">Matematik Interaktif · IKM Lumut</span>
+</div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 15px; font-weight: 700">
+<a href="#galeri" style="color: #24123F; text-decoration: none">Galeri</a>
+<a href="#cva" style="color: #24123F; text-decoration: none">Cara Belajar</a>
+<a href="#tentang" style="color: #24123F; text-decoration: none">Tentang</a>
+</nav>
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .06em; background: #DDF7EC; color: #13684A; padding: 7px 12px; border-radius: 999px; border: 2px solid #24123F">DUM10092 · DUM30172</span>
+</div>
+</header>
+
+<!-- HERO -->
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 24px 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px; min-width: 0">
+<span style="align-self: flex-start; font-size: 13px; font-weight: 800; letter-spacing: .1em; background: #F15BB5; color: #24123F; padding: 6px 12px; border-radius: 8px; border: 2px solid #24123F; transform: rotate(-2deg)">GALERI PdP INTERAKTIF</span>
+<h1 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: clamp(44px, 5.4vw, 72px); line-height: 1.02">Matematik <span style="color: #4D96FF">Boleh</span><br><span style="background: #FFC93C; padding: 0 12px; border-radius: 14px; box-decoration-break: clone">Disentuh!</span></h1>
+<p style="margin: 0; font-family: Fredoka, sans-serif; font-size: 22px; font-weight: 600"><span style="color: #E04848">Lihat.</span> <span style="color: #1B9E91">Cuba.</span> <span style="color: #7B3FD0">Faham.</span></p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #5B4B73; max-width: 520px">Modul interaktif untuk pelajar diploma TVET. Pusing objek 3D, taip formula sebenar, semak jawapan serta-merta, dan buka jalan kerja penuh langkah demi langkah.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="#galeri" class="btn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 26px; border-radius: 14px; background: #4D96FF; color: #24123F; border: 2.5px solid #24123F; box-shadow: 4px 4px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 17px; text-decoration: none; transition: transform .15s">Mula Teroka
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
+<a href="#cva" class="btn" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 14px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; text-decoration: none; transition: transform .15s">Cara Modul Berfungsi</a>
+</div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; display: flex; justify-content: center">
+<div style="position: relative; width: 100%; max-width: 580px; background: #FFFFFF; border: 3px solid #24123F; border-radius: 28px; box-shadow: 8px 8px 0 #24123F; padding: 28px 24px 20px; box-sizing: border-box">
+<div style="position: relative; width: 100%; aspect-ratio: 1 / 0.82"><dc-import name="Model3D" kind="hero" ratio="1.22" spin="true" hint-size="100%,100%"></dc-import></div>
+<div style="position: absolute; left: -20px; top: 22px; background: #DCEBFF; border: 2px solid #24123F; border-radius: 12px; padding: 8px 12px; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; transform: rotate(-4deg)">z = r(cos θ + i sin θ)</div>
+<div style="position: absolute; right: -18px; top: 46%; background: #FFE1DD; border: 2px solid #24123F; border-radius: 12px; padding: 8px 12px; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; transform: rotate(3deg)">(x + 2)(x + 3)</div>
+<div style="position: absolute; left: 24px; bottom: -18px; background: #D2F5F0; border: 2px solid #24123F; border-radius: 12px; padding: 8px 12px; pointer-events: none; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; transform: rotate(-2deg)">sin²θ + cos²θ = 1</div>
+</div>
+</div>
+</div>
+
+<!-- Fact strip -->
+<div style="max-width: 1280px; margin: 0 auto; padding: 12px 24px 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
+<div style="background: #FFF0CC; border: 2.5px solid #24123F; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+<div style="width: 46px; height: 46px; flex: none; border-radius: 12px; background: #FFC93C; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24123F" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16"></path><path d="M6 16v4"></path><path d="M11 12v8"></path><path d="M16 8v12"></path></svg></div>
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 19px">4 Aras</div><div style="font-size: 13px; font-weight: 600; color: #5B4B73">Tapak → Asas → Pertengahan → Puncak</div></div>
+</div>
+<div style="background: #FFE1DD; border: 2.5px solid #24123F; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+<div style="width: 46px; height: 46px; flex: none; border-radius: 12px; background: #FF6B6B; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24123F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"></path><path d="M12 12l8-4.5"></path><path d="M12 12v9"></path><path d="M12 12L4 7.5"></path></svg></div>
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 19px">CVA</div><div style="font-size: 13px; font-weight: 600; color: #5B4B73">Konkrit → Visual → Abstrak</div></div>
+</div>
+<div style="background: #DCEBFF; border: 2.5px solid #24123F; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+<div style="width: 46px; height: 46px; flex: none; border-radius: 12px; background: #4D96FF; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24123F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M7 10l2 2-2 2"></path><path d="M12 14h5"></path></svg></div>
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 19px">Input Formula</div><div style="font-size: 13px; font-weight: 600; color: #5B4B73">Taip jawapan sebenar, bukan MCQ</div></div>
+</div>
+<div style="background: #D2F5F0; border: 2.5px solid #24123F; border-radius: 18px; padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+<div style="width: 46px; height: 46px; flex: none; border-radius: 12px; background: #2EC4B6; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#24123F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9"></path><path d="M8.5 5v2c0 4-2 7-4.5 8"></path><path d="M6 10c1.5 2 3.5 3.5 6 4"></path><path d="M13 20l4-9 4 9"></path><path d="M14.5 17h5"></path></svg></div>
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 700; font-size: 19px">BM / EN</div><div style="font-size: 13px; font-weight: 600; color: #5B4B73">Istilah dwibahasa</div></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+
+
+<!-- CVA -->
+<section id="galeri" style="max-width: 1280px; margin: 0 auto; padding: 40px 24px 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px">
+<div>
+<h2 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 38px">Pilih Modul Anda</h2>
+<p style="margin: 6px 0 0; font-size: 16px; font-weight: 600; color: #5B4B73">13 modul, setiap satu dengan objek 3D sendiri. Seret atau sentuh objek untuk pusing.</p>
+</div>
+<div role="group" aria-label="Tapis mengikut topik" style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{ chips }}" as="chip" hint-placeholder-count="4">
+<button type="button" class="chip" onClick="{{ chip.pick }}" aria-pressed="{{ chip.pressed }}" style="{{ chip.style }}">{{ chip.label }}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px">
+<sc-if value="{{ show.alg }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAF2FF 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="alg" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #4D96FF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Algebra</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Algebra · Ungkapan &amp; Persamaan</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Susun blok x², x dan 1 mengikut jenis, kemudian tulis ungkapan paling ringkas.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/ALGEBRA/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #4D96FF; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/ALGEBRA/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.alg }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F3EAFF 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="idx" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #9B5DE5; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Indeks &amp; Logaritma</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Indices &amp; Logarithms</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Menara blok berganda setiap tingkat. Kira berapa tingkat untuk sampai 8: itulah log₂ 8.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/IndicesLogarithms/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #9B5DE5; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/IndicesLogarithms/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.alg }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAF2FF 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="cpx" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #4D96FF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Nombor Kompleks</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Complex Numbers · Satah Argand 3D</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Letak bola z pada satah Argand, kira modulus dan hujah, tukar ke bentuk polar.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/Complex-number/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #4D96FF; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/Complex-number/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.alg }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF1DD 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="ari" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FF9F1C; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Aritmetik</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Arithmetic · Pecahan, Perpuluhan, Peratus &amp; Nisbah</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Satu objek, empat bentuk. Pilih Pecahan, Perpuluhan, Peratus atau Nisbah untuk mula, kemudian tukar nilai dengan − dan +.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px"><span aria-disabled="true" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #EEEAF3; color: #5B4B73; border: 2.5px dashed #5B4B73; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px">Akan Datang · Coming soon</span></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.geo }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #E3FAF6 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="geo" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #2EC4B6; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Geometri</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Geometry · Bentuk 3D</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Kubus, silinder, piramid dan kon. Buka setiap bentuk untuk kira luas permukaan dan isi padu.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px"><span aria-disabled="true" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #EEEAF3; color: #5B4B73; border: 2.5px dashed #5B4B73; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px">Akan Datang · Coming soon</span></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.geo }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #E3FAF6 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="tri" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #2EC4B6; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Trigonometri</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Trigonometry · Nisbah sin, kos, tan</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Bola menuruni tanjakan. Ubah sudut θ dan lihat sisi bertentangan dan bersebelahan berubah.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/interactive-trigonometry-solver/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #2EC4B6; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/interactive-trigonometry-solver/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.geo }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FDE9F5 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="vec" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #F15BB5; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Vektor</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Vectors · 3D</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Tambah dua anak panah a dan b di ruang 3D untuk dapat paduan a + b.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/vector-learning-platform/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #F15BB5; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/vector-learning-platform/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.geo }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EAF2FF 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="coo" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #4D96FF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Geometri Koordinat</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Coordinate Geometry · Kecerunan &amp; Titik Tengah</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Seret titik A dan B pada satah. Jarak, titik tengah M dan kecerunan dikira serta-merta.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px"><span aria-disabled="true" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #EEEAF3; color: #5B4B73; border: 2.5px dashed #5B4B73; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px">Akan Datang · Coming soon</span></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.kal }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F3EAFF 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="dif" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #9B5DE5; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Pembezaan</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Differentiation · dy/dx</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Bola bergerak atas lengkung. Garis tangen menunjukkan kecerunan pada setiap titik.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/DIFFERENTIATION/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #9B5DE5; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/DIFFERENTIATION/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.kal }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFEDEA 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="app" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FF6B6B; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Aplikasi Pembezaan</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Application of Differentiation · Pengoptimuman</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Potong penjuru kepingan logam, lipat jadi kotak. Cari x yang beri isi padu maksimum.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px"><span aria-disabled="true" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #EEEAF3; color: #5B4B73; border: 2.5px dashed #5B4B73; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px">Akan Datang · Coming soon</span></div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.kal }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFF6DC 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="int" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFC93C; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Pengamiran</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Integration · Luas Bawah Lengkung</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Tambah lebih banyak bar di bawah lengkung dan lihat jumlah luasnya menghampiri ∫ f(x) dx.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/INTEGRATION/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFC93C; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/INTEGRATION/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.kal }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FFEDEA 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="ode" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FF6B6B; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Persamaan Pembezaan Biasa</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Ordinary Differential Equations (ODE)</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Medan cerun menunjuk arah. Lepaskan bola dan lihat lengkung penyelesaian terbentuk.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span><span style="font-size: 12px; font-weight: 800; background: #FFE1DD; color: #B0302A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mencabar</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/ode/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FF6B6B; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/ode/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+<sc-if value="{{ show.sta }}" hint-placeholder-val="{{ true }}">
+<article class="card" style="background: #FFFFFF; border: 3px solid #24123F; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 #24123F">
+<div style="aspect-ratio: 4 / 3; background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #FDE9F5 70%); border-bottom: 3px solid #24123F; display: flex; align-items: center; justify-content: center; position: relative">
+<div style="position: absolute; inset: 0"><dc-import name="Model3D" kind="sta" ratio="1.333" hint-size="100%,100%"></dc-import></div>
+<span style="position: absolute; top: 12px; left: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #FFFFFF; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">INPUT FORMULA</span>
+<span style="position: absolute; top: 12px; right: 12px; pointer-events: none; font-size: 11px; font-weight: 800; letter-spacing: .05em; background: #F15BB5; color: #24123F; padding: 4px 9px; border-radius: 8px; border: 2px solid #24123F">3D</span>
+</div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 22px">Statistik &amp; Kebarangkalian</h3>
+<p style="margin: 0; font-size: 13px; font-weight: 700; color: #5B4B73">Statistics &amp; Probability</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55">Baling dadu 3D dan lihat histogram tumbuh. Bandingkan kebarangkalian teori dengan keputusan.</p>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 12px; font-weight: 800; background: #DDF7EC; color: #13684A; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Mudah</span><span style="font-size: 12px; font-weight: 800; background: #FFF0CC; color: #8A5200; padding: 4px 10px; border-radius: 999px; border: 1.5px solid #24123F">Sederhana</span></div>
+<div style="display: flex; gap: 10px; margin-top: auto; padding-top: 14px">
+<a href="https://farahdina19.github.io/STATISTICS_PROBABILITY/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #F15BB5; color: #24123F; border: 2.5px solid #24123F; box-shadow: 3px 3px 0 #24123F; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .15s">Cuba Modul</a>
+<a href="https://farahdina19.github.io/STATISTICS_PROBABILITY/" target="_blank" rel="noopener" class="btn" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 12px; background: #FFFFFF; color: #24123F; border: 2.5px solid #24123F; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .15s">Jalan Kerja</a>
+</div>
+</div>
+</article>
+</sc-if>
+</div>
+</section><section id="cva" style="max-width: 1280px; margin: 0 auto; padding: 56px 24px">
+<h2 style="margin: 0 0 6px; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 38px">Cara Setiap Modul Berfungsi</h2>
+<p style="margin: 0 0 28px; font-size: 16px; font-weight: 600; color: #5B4B73">Tiga langkah yang sama dalam setiap topik, supaya pelajar tahu apa yang datang seterusnya.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px">
+<div style="background: #FFE1DD; border: 2.5px solid #24123F; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 5px 5px 0 #24123F">
+<span style="align-self: flex-start; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 14px; background: #FF6B6B; border: 2px solid #24123F; padding: 4px 12px; border-radius: 999px">1 · KONKRIT</span>
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 21px">Mula dengan benda sebenar</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Contoh dari bengkel dan kehidupan harian: gear, voltan, jubin lantai.</p>
+</div>
+<div style="background: #DCEBFF; border: 2.5px solid #24123F; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 5px 5px 0 #24123F">
+<span style="align-self: flex-start; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 14px; background: #4D96FF; border: 2px solid #24123F; padding: 4px 12px; border-radius: 999px">2 · VISUAL</span>
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 21px">Pusing objek 3D</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Seret titik, pusing blok, gerakkan graf. Objek berubah ikut input pelajar.</p>
+</div>
+<div style="background: #D2F5F0; border: 2.5px solid #24123F; border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: 5px 5px 0 #24123F">
+<span style="align-self: flex-start; font-family: Fredoka, sans-serif; font-weight: 700; font-size: 14px; background: #2EC4B6; border: 2px solid #24123F; padding: 4px 12px; border-radius: 999px">3 · ABSTRAK</span>
+<h3 style="margin: 0; font-family: Fredoka, sans-serif; font-size: 21px">Taip formula, semak serta-merta</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6">Pelajar taip jawapan sendiri. Salah? Buka jalan kerja penuh, langkah demi langkah.</p>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="tentang" style="background: #24123F; color: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; font-weight: 600">
+<span>Dibangunkan oleh Pn. Farah Ardina · Institut Kemahiran MARA Lumut</span>
+<span style="font-family: Fredoka, sans-serif"><span style="color: #FF8A8A">Lihat</span> · <span style="color: #5EE0D3">Cuba</span> · <span style="color: #FFD56B">Faham</span></span>
+</div>
+</footer>
+
+</div></template>
+<template id="tpl-Model3D"><div style="position: absolute; inset: 0; min-height: 160px; container-type: size; font-family: Fredoka, sans-serif; color: #24123F">
+<svg role="img" aria-label="{{ label }}" viewBox="{{ vb }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; overflow: visible">
+<defs>
+<radialGradient id="sg4D96FF" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#68A6FF"></stop><stop offset="1" stop-color="#3262A6"></stop></radialGradient>
+<radialGradient id="sgFF6B6B" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#FF8181"></stop><stop offset="1" stop-color="#A64646"></stop></radialGradient>
+<radialGradient id="sgFFC93C" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#FFD159"></stop><stop offset="1" stop-color="#A68327"></stop></radialGradient>
+<radialGradient id="sg2EC4B6" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#4DCCC0"></stop><stop offset="1" stop-color="#1E8076"></stop></radialGradient>
+<radialGradient id="sg9B5DE5" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#AA75E9"></stop><stop offset="1" stop-color="#653D95"></stop></radialGradient>
+<radialGradient id="sgF15BB5" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#F374C0"></stop><stop offset="1" stop-color="#9D3B76"></stop></radialGradient>
+<radialGradient id="sgFF9F1C" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#FFAD3E"></stop><stop offset="1" stop-color="#A66712"></stop></radialGradient>
+</defs>
+<sc-for list="{{ items }}" as="it" hint-placeholder-count="0">
+<path d="{{ it.d }}" fill="{{ it.f }}" fill-opacity="{{ it.fo }}" stroke="{{ it.s }}" stroke-width="{{ it.w }}" stroke-opacity="{{ it.so }}" stroke-dasharray="{{ it.da }}" stroke-linecap="round" stroke-linejoin="round"></path>
+</sc-for>
+</svg>
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+<sc-for list="{{ labels }}" as="t" hint-placeholder-count="0">
+<span style="{{ t.style }}">{{ t.s }}</span>
+</sc-for>
+</div>
+<div style="position: absolute; left: 8px; bottom: 8px; display: flex; gap: 6px">
+<button type="button" class="m3d-btn" onClick="{{ reset }}" aria-label="Reset putaran" style="width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #24123F; background: #FFFFFF; color: #24123F; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg>
+</button>
+<button type="button" class="m3d-btn" onClick="{{ toggleSpin }}" aria-label="Putar automatik" aria-pressed="{{ spinOn }}" style="{{ spinStyle }}">
+<sc-if value="{{ spinning }}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
+</sc-if>
+<sc-if value="{{ notSpinning }}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"></path><path d="M21 4v5h-5"></path></svg>
+</sc-if>
+</button>
+</div>
+<sc-if value="{{ isAri }}" hint-placeholder-val="{{ false }}">
+<div role="group" aria-label="Pilih bentuk permulaan" style="position: absolute; left: 8px; right: 8px; top: 44px; display: flex; gap: 5px">
+<sc-for list="{{ forms }}" as="f" hint-placeholder-count="4">
+<button type="button" onClick="{{ f.pick }}" aria-pressed="{{ f.pressed }}" style="{{ f.style }}"><span style="font-size: 10px; font-weight: 600; line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ f.name }}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; line-height: 1.1; white-space: nowrap">{{ f.val }}</span></button>
+</sc-for>
+</div>
+<p aria-live="polite" style="position: absolute; left: 8px; right: 8px; bottom: 58px; margin: 0; text-align: center; pointer-events: none"><span style="display: inline-block; max-width: 100%; background: #24123F; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; line-height: 1.35; padding: 4px 8px; border-radius: 8px">{{ steps }}</span></p>
+<div style="position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px">
+<button type="button" class="m3d-btn" onClick="{{ minus }}" aria-label="Kurangkan nilai" style="width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #24123F; background: #FFFFFF; color: #24123F; font-size: 22px; font-weight: 700; cursor: pointer; transition: transform .15s">−</button>
+<button type="button" class="m3d-btn" onClick="{{ plus }}" aria-label="Tambah nilai" style="width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #24123F; background: #FF6B6B; color: #24123F; font-size: 22px; font-weight: 700; cursor: pointer; box-shadow: 2px 2px 0 #24123F; transition: transform .15s">+</button>
+</div>
+</sc-if>
+<sc-if value="{{ showHint }}" hint-placeholder-val="{{ true }}">
+<span style="position: absolute; right: 10px; bottom: 14px; display: flex; align-items: center; gap: 6px; background: #24123F; color: #FFFFFF; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 999px; pointer-events: none">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 0 1 4 0v6"></path><path d="M13 10.5V9a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7 6 6 0 0 1-5-3l-2-3.5a1.8 1.8 0 0 1 3-2L9 13"></path></svg>
+Seret untuk pusing
+</span>
+</sc-if>
+</div></template>
+<script>(()=>{var h,ue,be,S,H,O,se,$,le,G,q,we,D=Symbol.for("pv"),V={},j=[],xe=/^m(i|n|o|s|text|space)$/,ce=Array.isArray,J=j.slice,U=Object.assign;function M(t){t&&t.parentNode&&t.remove()}function E(t,e,_){var i,s,n,r={},u=arguments.length;for(n in e)n=="key"?i=e[n]:n=="ref"&&typeof t!="function"?s=e[n]:r[n]=e[n];return u>2&&(r.children=u>3?J.call(arguments,2):_),A(t,r,i,s,null)}function A(t,e,_,i,s){var n={type:t,props:e,key:_,ref:i,__k:null,__:null,__b:0,__e:null,__c:null,constructor:D,__v:s||++ue,__i:-1,__u:0};return!s&&h.vnode&&h.vnode(n),n}function B(t){return t.children}function W(t,e){this.props=t,this.context=e,this.__g=0}function N(t,e){if(e!=null){for(var _;e<t.__k.length;e++)if((_=t.__k[e])&&_.__e)return _.__e;if(typeof t.type!="function"||t.props.__P)return null}return t.__&&N(t.__,t.__i+1)}function ie(t){(8&t.__g||(t.__g|=8,S.push(t),O++))&&H==h.debounceRendering||((H=h.debounceRendering)||queueMicrotask)(ae)}function ae(){try{for(var t,e,_,i,s,n,r,u=1;S.length;)if(h.__k&&h.__k(),S.length>u&&S.sort(se),t=S.shift(),u=S.length,t&&8&t.__g&&(s=t.__P)&&(i=(e=t.__v).__e,n=[],r=[],(_=U({constructor:D},e)).__v=e.__v+1,h.vnode&&h.vnode(_),K(s,_,e,t.__n,s.namespaceURI,32&e.__u?[i]:null,n,i||N(e),32&e.__u,r),_.__v=e.__v,_.__.__k[_.__i]=_,de(n,_,r),e.__=e.__e=null,_.__e!=i))for(;(_=_.__)&&_.__c&&!_.props.__P;)_.__e=null,_.__k.some(function(c){return c&&(_.__e=c.__e)})}finally{(O=S.length)&&(H||queueMicrotask)(ae)}}function fe(t,e,_,i,s,n,r,u,c,g,l){var v,d,o,a,k,p,m,f=i.__k||j;for(ce(e)||(e=[e]),c=Ce(_,e,f,c,p=e.length),v=0;v<p;v++)(o=_.__k[v])!=null&&(d=~o.__i&&f[o.__i]||V,o.__i=v,m=K(t,o,d,s,n,r,u,c,g,l),a=o.__e,(d.ref!=o.ref||8&d.__u)&&(d.ref&&Q(d.ref,null,o,d),o.ref&&l.push(o.ref,o.__c||a,o)),k=k||a,!(4&o.__u)||o.__v&&c&&c==d.__e&&typeof o.type=="function"?typeof o.type=="function"&&m!==void 0?c=m:a&&(c=a.nextSibling):c=pe(o,c,t,!d.__v),d.__&&(d.__=d.__e=null),o.__u&=-21);return _.__e=k,c}function Ce(t,e,_,i,s){var n,r,u,c,g,l,v,d,o,a=_.length,k=a,p=0,m=0,f=t.__k=Array(s);for(n=0;n<s;n++)(r=e[n])!=null&&typeof r!="boolean"&&typeof r!="function"?(typeof r!="object"||r.constructor===String?r=f[n]=A(null,r):ce(r)?r=f[n]=A(B,{children:r}):r.constructor===D&&r.__b?r=f[n]=A(r.type,r.props,r.key,r.ref,r.__v):f[n]=r,c=n+p,r.__=t,r.__b=t.__b+1,u=null,~(g=r.__i=Se(r,_,c,k))&&(k--,(u=_[g])&&(u.__u|=2)),u&&u.__v?(r.__u|=16,g==c-1?p--:g==c+1?p++:g!=c&&(g>c?p--:p++,m=1)):(~g||(s>a?p--:s<a&&p++),typeof r.type!="function"&&(r.__u|=4))):f[n]=null;if(m){for(l=[],v=[],n=0;n<s;n++)if((r=f[n])&&16&r.__u){for(p=0,d=l.length;p<d;)l[o=p+d>>1]<r.__i?p=o+1:d=o;l[p]=r.__i,v[n]=p+1}for(p=l.length;n--;)v[n]&&(v[n]==p?p--:f[n].__u|=4)}if(k)for(n=0;n<a;n++)!(u=_[n])||2&u.__u||(u.__e==i&&(i=N(u)),Y(u,u));return i}function pe(t,e,_,i){var s,n,r,u,c;if(typeof t.type=="function"){if(t.props.__P)return e;if(s=t.__k)for(n=0;n<s.length;n++)(r=s[n])&&(r.__=t,e=pe(r,e,_,!1));return e}for(e&&!e.parentNode&&(e=N(t))&&!e.parentNode&&(e=null),u=t.__e,c=e;c&&c.nodeType==8;)c=c.nextSibling;for(u!=c&&(!i&&_.moveBefore&&u.parentNode?_.moveBefore(u,e):_.insertBefore(u,e||null)),e=u;(e=e&&e.nextSibling)&&e.nodeType==8&&!e.data.startsWith("$s"););return e}function Se(t,e,_,i){var s,n=t.key,r=t.type,u=e[_],c=u&&!(2&u.__u);if(u===null&&n==null||c&&n==u.key&&r==u.type)return _;if(i>(c?1:0)){for(s=_-1;s>=0;s--)if((u=e[s])&&!(2&u.__u)&&n==u.key&&r==u.type)return s;for(s=_+1;s<e.length;s++)if((u=e[s])&&!(2&u.__u)&&n==u.key&&r==u.type)return s}return-1}function re(t,e,_){_==null&&(_=""),e[0]=="-"?t.setProperty(e,_):t[e]=_}function L(t,e,_,i,s){var n,r;if(e=="style")if(typeof _=="string")t.style.cssText=_;else{if(typeof i=="string"&&(t.style.cssText=i=""),i)for(e in i)_&&e in _||re(t.style,e);if(_)for(e in _)i&&_[e]===i[e]||re(t.style,e,_[e])}else if(e[0]=="o"&&e[1]=="n")typeof _!="function"&&(_=null),(t.__e||(t.__e={}))[e]=_,_&&typeof i=="function"||(r=q[e]||(q[e]=Pe(e)),(t.__a||(t.__a={}))[e]=G,n=e!=(e=e.replace(le,"$1")),(e=e.slice(2))[0]<"a"&&(e=e.toLowerCase()),_?t.addEventListener(e,r,n):t.removeEventListener(e,r,n));else{if(s=="http://www.w3.org/2000/svg")e=e.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(e!="width"&&e!="height"&&e!="href"&&e!="list"&&e!="form"&&e!="tabIndex"&&e!="download"&&e!="rowSpan"&&e!="colSpan"&&e!="role"&&e!="popover"&&e in t)try{return void(t[e]=_??"")}catch{}if(typeof _=="function")return;_==null||_===!1&&e[4]!="-"?t.removeAttribute(e):t.setAttribute(e,e=="popover"&&_==1?"":_)}}function Pe(t){return function(e){var _=this.__e;if(_){if(_=_[t],e[$]==null)e[$]=G++;else if(e[$]<this.__a[t])return;return _(h.event?h.event(e):e)}}}function K(t,e,_,i,s,n,r,u,c,g){var l,v,d,o,a,k,p,m,f,b,y,z,te,_e,P,ne,C,T,x=e.type;if(e.constructor!==D)return null;128&_.__u&&(c=32&_.__u,l=_.__c.__z)&&(e.__u|=c,v=n=[],l.nodeType==8?u=I(l,n):n.push(l),u=n[0]||u),(l=h.__b)&&l(e);e:if(typeof x=="function"){d=r.length;try{if(m=e.props,f=(l=x.prototype)&&l.render,b=(l=x.contextType)&&i[l.__c],y=l?b?b.props.value:l.__:i,(o=_.__c)?(e.__c=o,2&o.__g&&(o.__g|=1)):(f?e.__c=o=new x(m,y):(e.__c=o=new W(m,y),o.constructor=x,o.render=Me),b&&b.sub(o),o.state||(o.state={}),o.__n=i,o.__g|=8,o.__h=[],o.__k=[]),f&&(o.__s||(o.__s=o.state),x.getDerivedStateFromProps&&(o.__s==o.state&&(o.__s=U({},o.__s)),U(o.__s,x.getDerivedStateFromProps(m,o.__s)))),a=o.props,k=o.state,o.__v=e,_.__c){if(m!==a&&f&&!x.getDerivedStateFromProps&&o.componentWillReceiveProps&&o.componentWillReceiveProps(m,y),e.__v==_.__v&&!(8&o.__g)||!(4&o.__g)&&o.shouldComponentUpdate&&o.shouldComponentUpdate(m,o.__s,y)===!1){e.__v!=_.__v&&(o.props=m,o.state=o.__s,o.__g&=-9),e.__e=_.__e,e.__k=_.__k,e.__k.some(function(w){w&&(w.__=e)}),j.push.apply(o.__h,o.__k),o.__k=[],o.__h.length&&r.push(o),u=N(_);break e}o.componentWillUpdate&&o.componentWillUpdate(m,o.__s,y),f&&o.componentDidUpdate&&o.__h.push(function(){o.componentDidUpdate(a,k,p)})}else f&&!x.getDerivedStateFromProps&&o.componentWillMount&&o.componentWillMount(),f&&o.componentDidMount&&o.__h.push(o.componentDidMount);o.context=y,o.props=m,o.__P=t,o.__g&=-5,z=h.__r,te=f?1:25;do o.__g&=-9,z&&z(e),l=o.render(o.props,o.state=o.__s,o.context);while(8&o.__g&&--te);f&&(j.push.apply(o.__h,o.__k),o.__k=[]),o.state=o.__s,o.getChildContext&&(i=U({},i,o.getChildContext())),f&&_.__c&&o.getSnapshotBeforeUpdate&&(p=o.getSnapshotBeforeUpdate(a,k)),_e=l&&l.type===B&&l.key==null?l.props.children:l,m.__P&&(l=u,s=(t=m.__P).namespaceURI,c=n=null,_.props&&_.props.__P!=t&&(_.__k.some(function(w){w&&Y(w,w)}),_.__k=null),u=_.__k&&N(_,0)),u=fe(t,_e,e,_,i,s,n,r,u,c,g),m.__P&&(e.__e=null,u=l),e.__u&=-161,v&&v.some(M),o.__h.length&&r.push(o),1&o.__g&&(o.__g&=-4)}catch(w){if(r.length=d,e.__v=null,c||n)if(w&&w.then){if(e.__u|=128|c,n){for(~(C=n.indexOf(u||void 0))||(C=n.length);(T=n[C-1])&&T.nodeType==8;)C--;for(;C<n.length;C++)if(T=n[C])if(n[C]=null,P){if(T==ne)break}else{if(T.nodeType!=8)break;T.data.startsWith("$s")&&(ne=I(P=T))}}if(!P){for(;u&&u.nodeType==8&&u.nextSibling;)u=u.nextSibling;P=u}(l=I(P=e.__c.__z||(e.__c.__z=P)))?(e.__e=P,u=l):e.__e=u,u=u&&u.nextSibling}else n&&n.some(M);else e.__e=_.__e;e.__k||(e.__k=_.__k||[]),e.__k.some(function(oe){oe&&(oe.__=e)}),w&&w.then||he(e),(l=_.__c)&&l.__v!=e&&((e.__c=l).__v=e),h.__e(w,e,_)}}else u=e.__e=Te(_.__e,e,_,i,s,n,r,c,g,t);return(l=h.diffed)&&l(e),u}function I(t,e){if(t&&t.nodeType==8&&t.data.startsWith("$s"))for(var _=1;t=t.nextSibling;){if(t.nodeType==8){if(t.data.startsWith("$s"))_++;else if(t.data.startsWith("/$s")&&!--_)return t}e&&e.push(t)}}function he(t){t&&(t.__c&&(t.__c.__g|=4),t.__k&&t.__k.some(he))}function de(t,e,_){for(var i=0;i<_.length;)Q(_[i++],_[i++],_[i++]);h.__c&&h.__c(e,t),t.some(function(s){try{t=s.__h,s.__h=[],t.some(function(n){n.call(s)})}catch(n){h.__e(n,s.__v)}})}function Te(t,e,_,i,s,n,r,u,c,g){var l,v,d,o,a,k,p,m,f=_.props||V,b=e.props,y=e.type;if(y=="svg"?s="http://www.w3.org/2000/svg":y=="math"?s="http://www.w3.org/1998/Math/MathML":s||(s="http://www.w3.org/1999/xhtml"),n){for(l=0;l<n.length;l++)if((a=n[l])&&(y?a.localName==y:a.nodeType==3)){t=a,n[l]=null;break}}if(!t){if(m=g.ownerDocument||document,!y)return m.createTextNode(b);t=m.createElementNS(s,y,b.is?b:g),u&&(h.__m&&h.__m(e,n),u=!1),n=null}if(y){if(g=y=="template"&&t.content||t,n=y=="textarea"&&b.defaultValue!=null?null:n&&J.call(g.childNodes),!u&&n)for(f={},l=0;l<t.attributes.length;l++)f[(a=t.attributes[l]).name]=a.value;for(l in f)a=f[l],l=="dangerouslySetInnerHTML"?d=a:l=="children"||l in b||l=="value"&&"defaultValue"in b||l=="checked"&&"defaultChecked"in b||L(t,l,null,a,s);for(l in b)a=b[l],l=="children"?o=a:l=="dangerouslySetInnerHTML"?v=a:l=="value"?k=a:l=="checked"?p=a:u&&typeof a!="function"||f[l]===a||L(t,l,a,f[l],s);v?(u||d&&(v.__html==d.__html||v.__html==t.innerHTML)||(t.innerHTML=v.__html),e.__k=[]):(d&&(t.textContent=""),(y=="foreignObject"||s=="http://www.w3.org/1998/Math/MathML"&&xe.test(y))&&(s="http://www.w3.org/1999/xhtml"),fe(g,o,e,_,i,s,n,r,n?n[0]:_.__k&&N(_,0),u,c),n&&n.some(M)),u&&y!="textarea"||(l="value",y=="progress"&&k==null?t.removeAttribute(l):k==null||k===t[l]&&(y!="progress"||k)||L(t,l,k,f[l],s),l="checked",p!=null&&p!=t[l]&&L(t,l,p,f[l],s))}else f===b||u&&t.data==b||(t.data=b);return t}function Q(t,e,_,i){try{typeof t=="function"?e?e.__x=t(e)||1:i&&(i=i.__c||i.__e)&&(e=i.__x)&&(i.__x=null,typeof e=="function"?e():t(null)):t.current=e}catch(s){h.__e(s,_)}}function Y(t,e,_){var i,s,n,r;if(h.unmount&&h.unmount(t),!(i=t.ref)||i.current&&i.current!=t.__e||Q(i,null,e,t),i=t.__c){if(i.componentWillUnmount)try{i.componentWillUnmount()}catch(u){h.__e(u,e)}i.__P=i.__n=null}if(i=t.__k)for(r=0;r<i.length;r++)i[r]&&Y(i[r],e,typeof t.type!="function"||_&&!t.props.__P);_||((i=t.__c)&&(i=i.__z)&&(s=I(i,n=[]))&&(i==t.__e&&n.some(M),M(s),M(i)),M(t.__e)),t.__e=t.__c=t.__=null}function Me(t,e,_){return this.constructor(t,_)}function me(t,e){var _,i,s,n;h.__&&h.__(t,e),e.nodeType==9&&(e=e.documentElement),i=(_=t&&32&t.__u)?null:e.__k,e.__k=A(B,{children:[t]}),s=[],n=[],K(e,e.__k,i||V,V,e.namespaceURI,i?null:e.firstChild?J.call(e.childNodes):null,s,i?i.__e:e.firstChild,_,n),de(s,e.__k,n),e.__k.props.children=null}h={__e:function(t,e,_,i){for(var s,n,r;e=e.__;)if((s=e.__c)&&(e=s.__v)&&!(1&s.__g)){s.__g|=4;try{if((r=(n=s.constructor)&&n.getDerivedStateFromError)&&s.setState(n.getDerivedStateFromError(t)),s.componentDidCatch&&(s.componentDidCatch(t,i||{}),r=1),r&&8&s.__g)return void(s.__g|=2)}catch(u){t=u}}throw O=0,t}},ue=0,be=function(t){return t!=null&&t.constructor===D},W.prototype.setState=function(t,e){var _=this.__s;_&&_!=this.state||(_=this.__s=U({},this.state)),typeof t=="function"&&(t=t(U({},_),this.props)),t&&(U(_,t),this.__v&&(e&&this.__k.push(e),ie(this)))},W.prototype.forceUpdate=function(t){this.__v&&(this.__g|=4,t&&this.__h.push(t),ie(this))},W.prototype.render=B,S=[],O=0,se=function(t,e){return t.__v.__b-e.__v.__b},$=Symbol(),le=/(PointerCapture)$|Capture$/i,G=0,q={},we=0;var ye={},ve={},Z=class{constructor(e){this.props=e||{},this.state={}}setState(e){Object.assign(this.state,typeof e=="function"?e(this.state):e),this.__host&&this.__host.forceUpdate()}};window.DCLogic=Z;var Ue=/^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/,ke=/\{\{\s*([^}]+?)\s*\}\}/g;function ee(t,e){if(t==="true")return!0;if(t==="false")return!1;if(/^-?\d+(\.\d+)?$/.test(t))return parseFloat(t);let _=e;for(let i of t.split(".")){if(_==null)return;_=_[i]}return _}function X(t,e){let _=t.match(Ue);return _?ee(_[1],e):t.replace(ke,(i,s)=>{let n=ee(s,e);return n==null?"":String(n)})}function F(t,e,_){let i=[];return t.forEach((s,n)=>{let r=Ne(s,e,_+"."+n);Array.isArray(r)?i.push(...r):r!=null&&i.push(r)}),i}function Ne(t,e,_){if(t.nodeType===3){let r=t.nodeValue;return r.indexOf("{{")<0?r:r.replace(ke,(u,c)=>{let g=ee(c,e);return g==null?"":String(g)})}if(t.nodeType!==1)return null;let i=t.localName,s=Array.from(t.childNodes);if(i==="sc-for"){let r=X(t.getAttribute("list"),e)||[],u=t.getAttribute("as");return r.flatMap((c,g)=>F(s,Object.assign(Object.create(e),{[u]:c}),_+"#"+g))}if(i==="sc-if")return X(t.getAttribute("value"),e)?F(s,e,_):null;let n={key:_};for(let r of Array.from(t.attributes)){if(r.name.startsWith("hint-"))continue;let u=r.name,c=X(r.value,e);if(/^on[a-z]/i.test(u)){typeof c=="function"&&(n[u.toLowerCase()]=c);continue}n[u]=c}if(i==="dc-import"){let r=n.name;return delete n.name,E(R,{key:_,__name:r,...n})}return E(i,n,...F(s,e,_))}var R=class extends W{constructor(e){super(e);let _=ve[e.__name];this.logic=new _(ge(e)),this.logic.__host=this}componentDidMount(){this.logic.componentDidMount&&this.logic.componentDidMount()}componentWillUnmount(){this.logic.componentWillUnmount&&this.logic.componentWillUnmount()}render(e){this.logic.props=ge(e);let _=this.logic.renderVals?this.logic.renderVals():{},i=F(ye[e.__name],_,e.__name);return i.length===1?i[0]:E("div",{style:"display:contents"},...i)}};function ge(t){let e={};for(let _ in t)_!=="__name"&&_!=="key"&&_!=="children"&&(e[_]=t[_]);return e}window.DCBoot=function(t,e){for(let _ of t){let i=document.getElementById("tpl-"+_);ye[_]=Array.from(i.content.childNodes),ve[_]=window["DC_"+_]}me(E(R,{__name:e}),document.getElementById("app"))};})();
+</script>
+<script>
+window.DC_Main = class extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { filter: 'semua' };
+  }
+  renderVals() {
+    var f = this.state.filter;
+    var self = this;
+    var defs = [
+      { id: 'semua', label: 'Semua (13)', bg: '#FFC93C' },
+      { id: 'alg', label: 'Algebra &amp; Nombor (4)', bg: '#4D96FF' },
+      { id: 'geo', label: 'Geometri &amp; Vektor (4)', bg: '#2EC4B6' },
+      { id: 'kal', label: 'Kalkulus (4)', bg: '#FF6B6B' },
+      { id: 'sta', label: 'Statistik (1)', bg: '#F15BB5' }
+    ];
+    var base = 'min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2.5px solid #24123F; color: #24123F; font-family: Fredoka, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .15s; ';
+    var chips = defs.map(function (d) {
+      var on = d.id === f;
+      return {
+        label: d.label.replace('&amp;', '&'),
+        pressed: on ? 'true' : 'false',
+        style: base + (on ? 'background: ' + d.bg + '; box-shadow: 3px 3px 0 #24123F;' : 'background: #FFFFFF;'),
+        pick: function () { self.setState({ filter: d.id }); }
+      };
+    });
+    var all = f === 'semua';
+    return {
+      chips: chips,
+      show: { alg: all || f === 'alg', geo: all || f === 'geo', kal: all || f === 'kal', sta: all || f === 'sta' }
+    };
+  }
+}
+</script>
+<script>
+window.DC_Model3D = class extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.A0 = props.kind === 'ari' ? 0.22 : 0.785;
+    this.E0 = props.kind === 'ari' ? 0.98 : 0.52;
+    this.state = { a: this.A0, e: this.E0, hint: true, spin: false, fi: 8, src: 'pec' };
+    this.FRACS = [[1, 10], [1, 5], [1, 4], [3, 10], [2, 5], [1, 2], [3, 5], [7, 10], [3, 4], [4, 5], [9, 10]];
+    this.drag = null;
+    this.timer = null;
+    this.kindBuilt = null;
+  }
+
+  componentDidMount() {
+    if (this.props.spin === true || this.props.spin === 'true') this.startSpin(false);
+  }
+
+  componentWillUnmount() {
+    if (this.timer) clearInterval(this.timer);
+  }
+
+  startSpin(hideHint) {
+    var self = this;
+    if (this.timer) return;
+    this.timer = setInterval(function () { if (!self.drag) self.setState({ a: self.state.a + 0.02 }); }, 50);
+    this.setState(hideHint ? { spin: true, hint: false } : { spin: true });
+  }
+
+  stopSpin() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+    this.setState({ spin: false });
+  }
+
+  gcd(a, b) { return b ? this.gcd(b, a % b) : a; }
+
+  mix(c, t, f) {
+    var a = [1, 3, 5].map(function (i) { return parseInt(c.substr(i, 2), 16); });
+    var b = [1, 3, 5].map(function (i) { return parseInt(t.substr(i, 2), 16); });
+    return '#' + [0, 1, 2].map(function (i) {
+      var v = Math.max(0, Math.min(255, Math.round(a[i] + (b[i] - a[i]) * f)));
+      return ('0' + v.toString(16)).slice(-2);
+    }).join('');
+  }
+
+  scene(kind) {
+    var self = this;
+    var INK = '#24123F', BLUE = '#4D96FF', CORAL = '#FF6B6B', YEL = '#FFC93C', MINT = '#2EC4B6', VIO = '#9B5DE5', PINK = '#F15BB5', ORG = '#FF9F1C';
+    var P = [];
+    function lt(c, f) { return self.mix(c, '#FFFFFF', f); }
+    function dk(c, f) { return self.mix(c, '#000000', f); }
+    function sub(a, b) { return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; }
+    function norm(p) {
+      for (var k = 2; k < p.length; k++) {
+        var u = sub(p[1], p[0]), v = sub(p[k], p[0]);
+        var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        var l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]);
+        if (l > 1e-9) return [n[0] / l, n[1] / l, n[2] / l];
+      }
+      return [0, 0, 1];
+    }
+    function cen(p) {
+      var s = [0, 0, 0];
+      p.forEach(function (q) { s[0] += q[0]; s[1] += q[1]; s[2] += q[2]; });
+      return [s[0] / p.length, s[1] / p.length, s[2] / p.length];
+    }
+    function face(p, c, o) {
+      o = o || {};
+      P.push({ t: 'f', p: p, c: c, n: o.n || norm(p), cull: !!o.cull, L: o.L == null ? 2 : o.L, g: o.g, sub: o.sub || 0, fo: o.fo == null ? 1 : o.fo, flat: !!o.flat, st: o.st !== false });
+    }
+    function solid(faces, c, center, o) {
+      o = o || {};
+      faces.forEach(function (f) {
+        var p = f.p || f, n = norm(p), m = sub(cen(p), center);
+        if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) n = [-n[0], -n[1], -n[2]];
+        face(p, f.c || c, { n: n, cull: true, L: o.L, g: o.g || center, st: f.st, sub: f.sub });
+      });
+    }
+    function shadow(p) { face(p.map(function (q) { return [q[0] + 0.16, q[1] + 0.16, 0.004]; }), INK, { flat: true, fo: 0.13, L: 0.5, st: false }); }
+    function box(x, y, z, w, d, h, c, o) {
+      var X = x + w, Y = y + d, Z = z + h;
+      if (!o || o.L == null) shadow([[x, y], [X, y], [X, Y], [x, Y]].map(function (q) { return [q[0], q[1], 0]; }));
+      solid([
+        [[x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]], [[x, y, z], [X, y, z], [X, Y, z], [x, Y, z]],
+        [[x, y, z], [x, Y, z], [x, Y, Z], [x, y, Z]], [[X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]],
+        [[x, y, z], [X, y, z], [X, y, Z], [x, y, Z]], [[x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]]
+      ], c, [x + w / 2, y + d / 2, z + h / 2], o);
+    }
+    function ring(cx, cy, z, r, n) {
+      var p = [];
+      for (var i = 0; i < n; i++) { var t = i / n * Math.PI * 2; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t), z]); }
+      return p;
+    }
+    function cyl(x, y, r, h, c) {
+      var b = ring(x, y, 0, r, 22), t = ring(x, y, h, r, 22), fs = [b, t];
+      shadow(b);
+      for (var i = 0; i < 22; i++) { var j = (i + 1) % 22; fs.push({ p: [b[i], b[j], t[j], t[i]], st: false }); }
+      solid(fs, c, [x, y, h / 2]);
+    }
+    function cone(x, y, r, h, c) {
+      var b = ring(x, y, 0, r, 22), ap = [x, y, h], fs = [b];
+      shadow(b);
+      for (var i = 0; i < 22; i++) fs.push({ p: [b[i], b[(i + 1) % 22], ap], st: false });
+      solid(fs, c, [x, y, h / 3]);
+    }
+    function pyr(x, y, w, h, c) {
+      var a = [x + w / 2, y + w / 2, h], q = [[x, y, 0], [x + w, y, 0], [x + w, y + w, 0], [x, y + w, 0]];
+      shadow(q);
+      solid([q, [q[0], q[1], a], [q[1], q[2], a], [q[2], q[3], a], [q[3], q[0], a]], c, [x + w / 2, y + w / 2, h / 4]);
+    }
+    function line(a, b, c, w, o) {
+      o = o || {};
+      P.push({ t: 'l', a: a, b: b, c: c, w: w, da: o.da || 'none', ar: !!o.ar, L: o.L == null ? 2 : o.L, g: o.g, sub: o.sub || 0 });
+    }
+    function pl(p, c, w, o) {
+      o = o || {};
+      P.push({ t: 'p', p: p, c: c, w: w, L: o.L == null ? 2 : o.L, g: o.g, so: o.so == null ? 1 : o.so });
+    }
+    function sph(x, y, z, r, c, o) {
+      o = o || {};
+      if (o.shadow !== false) face(ring(x, y, 0, r * 0.9, 18), INK, { flat: true, fo: 0.15, L: 0.5, st: false });
+      P.push({ t: 's', p: [x, y, z], r: r, c: c, L: 2, g: o.g });
+    }
+    function text(p, s, o) {
+      o = o || {};
+      P.push({ t: 't', p: p, s: s, c: o.c || INK, sz: o.sz || 12, ff: o.mono ? 'JetBrains Mono, monospace' : 'Fredoka, sans-serif', dx: o.dx || 0, dy: o.dy || 0 });
+    }
+    function plane(x0, y0, x1, y1, c, grid) {
+      box(x0, y0, -0.35, x1 - x0, y1 - y0, 0.35, c, { L: 0 });
+      if (grid) {
+        for (var i = Math.floor(x0) + 1; i < x1; i++) line([i, y0, 0], [i, y1, 0], dk(c, 0.15), 1, { L: 1 });
+        for (var j = Math.floor(y0) + 1; j < y1; j++) line([x0, j, 0], [x1, j, 0], dk(c, 0.15), 1, { L: 1 });
+      }
+    }
+    function ribbon(f, x0, x1, D, c1, c2, N) {
+      for (var i = 0; i < N; i++) {
+        var a = x0 + (x1 - x0) * i / N, b = x0 + (x1 - x0) * (i + 1) / N;
+        face([[a, 0, f(a)], [b, 0, f(b)], [b, D, f(b)], [a, D, f(a)]], self.mix(c1, c2, i / N), { st: false });
+      }
+      var fr = [];
+      for (var k = 0; k <= 60; k++) { var x = x0 + (x1 - x0) * k / 60; fr.push([x, D, f(x)]); }
+      pl(fr, dk(c1, 0.4), 2.5, { L: 2.5 });
+    }
+    function curve(fn, n) { var p = []; for (var i = 0; i <= n; i++) p.push(fn(i / n)); return p; }
+
+    var label = '';
+    if (kind === 'hero') {
+      label = 'Pemandangan 3D: satah Argand dengan vektor z = 3 + 4i, blok model luas dan cincin punca. Seret untuk pusing.';
+      plane(-0.5, -0.5, 7.5, 7.5, '#E9DDFF', true);
+      line([0, 0, 0], [7.2, 0, 0], INK, 2.4, { ar: true, L: 1.5 }); line([0, 0, 0], [0, 7.2, 0], INK, 2.4, { ar: true, L: 1.5 });
+      text([7.9, 0, 0], 'Re', { sz: 13 }); text([0, 7.9, 0], 'Im', { sz: 13 });
+      line([3, 0, 0], [3, 4, 0], VIO, 2, { da: '5 5', L: 1.5 }); line([0, 4, 0], [3, 4, 0], VIO, 2, { da: '5 5', L: 1.5 });
+      line([0, 0, 0], [3, 4, 0], CORAL, 5, { ar: true, L: 1.6 });
+      line([3, 4, 0], [3, 4, 1.4], ORG, 2, { da: '4 4' });
+      sph(3, 4, 1.4, 0.55, YEL);
+      text([3, 4, 1.4], 'z = 3 + 4i', { sz: 13, dy: -18 });
+      box(4.6, 0.4, 0, 1.5, 1.5, 0.7, CORAL); box(6.25, 0.4, 0, 0.8, 1.5, 0.7, YEL); box(4.6, 2.05, 0, 1.5, 0.6, 0.7, BLUE); box(6.25, 2.05, 0, 0.8, 0.6, 0.7, MINT);
+      var hr = ring(5.2, 5, 4.2, 1.4, 40); hr.push(hr[0]);
+      face(ring(5.2, 5, 0, 1.4, 30), PINK, { flat: true, fo: 0.16, L: 0.5, st: false });
+      pl(hr, PINK, 10, { g: [5.2, 5, 4.2] });
+      [YEL, MINT, BLUE].forEach(function (c, k) { var t = 2 * Math.PI * k / 3 + 0.4; sph(5.2 + 1.4 * Math.cos(t), 5 + 1.4 * Math.sin(t), 4.2, 0.4, c, { shadow: false }); });
+      box(1.2, 5.6, 2.6, 0.9, 0.9, 0.9, MINT);
+      sph(6.6, 6.4, 2.2, 0.3, ORG);
+    } else if (kind === 'alg') {
+      label = 'Jubin algebra 3D: dua blok x², tiga jalur x dan satu kubus 1, membentuk 2x² + 3x + 1.';
+      box(0, 0, 0, 2.2, 2.2, 0.4, BLUE); box(2.5, 0, 0, 2.2, 2.2, 0.4, BLUE);
+      [5, 5.85, 6.7].forEach(function (x) { box(x, 0, 0, 0.6, 2.2, 0.4, YEL); });
+      box(7.6, 1.5, 0, 0.7, 0.7, 0.7, CORAL);
+      [[1.1, 1.1, 0.4, 'x²'], [3.6, 1.1, 0.4, 'x²'], [5.3, 1.1, 0.4, 'x'], [6.15, 1.1, 0.4, 'x'], [7, 1.1, 0.4, 'x'], [7.95, 1.85, 0.7, '1']].forEach(function (q) { text([q[0], q[1], q[2]], q[3], { dy: 4 }); });
+      text([4, 2.2, 0], '2x² + 3x + 1', { sz: 13, dy: 30 });
+    } else if (kind === 'idx') {
+      label = 'Menara blok berganda 2⁰, 2¹, 2², 2³, dengan log₂ 8 = 3.';
+      plane(-0.5, -0.5, 6.2, 1.7, '#FFF0CC', false);
+      var ic = [MINT, BLUE, VIO, PINK];
+      [[0.5, '2⁰'], [1, '2¹'], [2, '2²'], [4, '2³']].forEach(function (q, i) { var x = i * 1.45; box(x, 0, 0, 1, 1, q[0], ic[i]); text([x + 0.5, 0.5, q[0]], q[1], { sz: 13, dy: -8 }); });
+      [0, 1, 2].forEach(function (i) { text([i * 1.45 + 1.22, 1.0, 0], '×2', { sz: 10, c: '#6A2FD1', dy: 12 }); });
+      text([3, 1.2, 0], 'log₂ 8 = 3', { sz: 13, dy: 38, mono: true });
+    } else if (kind === 'cpx') {
+      label = 'Satah Argand 3D dengan vektor ke z = 3 + 4i.';
+      plane(-0.6, -0.6, 5.6, 5.6, '#CFE0FF', true);
+      line([0, 0, 0], [5.4, 0, 0], INK, 2.2, { ar: true, L: 1.5 }); line([0, 0, 0], [0, 5.4, 0], INK, 2.2, { ar: true, L: 1.5 });
+      text([6, 0, 0], 'Re', { sz: 12 }); text([0, 6, 0], 'Im', { sz: 12 });
+      line([3, 0, 0], [3, 4, 0], VIO, 1.6, { da: '4 4', L: 1.5 }); line([0, 4, 0], [3, 4, 0], VIO, 1.6, { da: '4 4', L: 1.5 });
+      line([0, 0, 0], [3, 4, 0], CORAL, 3.5, { ar: true, L: 1.6 });
+      line([3, 4, 0], [3, 4, 1.6], ORG, 1.6, { da: '3 3' });
+      sph(3, 4, 1.6, 0.58, YEL);
+      text([3, 4, 1.6], '3 + 4i', { sz: 13, dy: -18 });
+      pl(curve(function (t) { var u = t * Math.atan2(4, 3); return [1.1 * Math.cos(u), 1.1 * Math.sin(u), 0.01]; }, 20), VIO, 2.2, { L: 1.7 });
+      text([1.5 * Math.cos(0.46), 1.5 * Math.sin(0.46), 0], 'θ', { sz: 12, c: '#6A2FD1' });
+      text([1.5, 2, 0], '|z| = 5', { sz: 11, dx: -22, mono: true });
+    } else if (kind === 'ari') {
+      var FR = self.FRACS[self.state.fi], fn = FR[0], fd = FR[1];
+      label = 'Tatasusunan segi empat ' + fd + ' blok sama besar: ' + fn + ' blok berwarna (bahagian) dan ' + (fd - fn) + ' blok baki. ' + fn + '/' + fd + ' = nisbah ' + fn + ' : ' + (fd - fn) + '.';
+      var PC = [CORAL, YEL, MINT, BLUE, VIO, PINK, ORG], REST = '#E4DDF5';
+      var shp = { 2: [5, 10, 2, 1], 4: [5, 5, 4, 1], 5: [5, 4, 5, 1], 10: [5, 2, 5, 2], 20: [5, 1, 5, 4], 25: [2, 2, 5, 5] }[fd];
+      var cc = shp[0], cr = shp[1], bc = shp[2], br = shp[3], gap = 0.14, sq = Math.min(0.6, 6.4 / (cc * bc));
+      var BW = cc * sq, BH = cr * sq, TW = bc * BW + (bc - 1) * gap, TH = br * BH + (br - 1) * gap;
+      plane(-0.45, -0.45, TW + 0.45, TH + 0.45, '#FFF1DD', false);
+      var sumOn = [0, 0, 0], sumOff = [0, 0, 0];
+      for (var gi = 0; gi < fd; gi++) {
+        var bx = gi % bc, byy = Math.floor(gi / bc), x0 = bx * (BW + gap), y0 = byy * (BH + gap), on = gi < fn, hh0 = on ? 0.6 : 0.12, col = on ? PC[gi % PC.length] : REST;
+        box(x0, y0, 0, BW, BH, hh0, col);
+        var gc = [x0 + BW / 2, y0 + BH / 2, hh0 / 2];
+        for (var a1 = 1; a1 < cc; a1++) line([x0 + a1 * sq, y0, hh0 + 0.003], [x0 + a1 * sq, y0 + BH, hh0 + 0.003], dk(col, 0.3), 0.8, { g: gc, sub: 100 });
+        for (var b1 = 1; b1 < cr; b1++) line([x0, y0 + b1 * sq, hh0 + 0.003], [x0 + BW, y0 + b1 * sq, hh0 + 0.003], dk(col, 0.3), 0.8, { g: gc, sub: 100 });
+        var acc = on ? sumOn : sumOff;
+        acc[0] += x0 + BW / 2; acc[1] += y0 + BH / 2; acc[2] += 1;
+      }
+      text([sumOn[0] / sumOn[2], sumOn[1] / sumOn[2], 0.6], 'bahagian ' + fn, { sz: 11, dy: -12, dx: -16, c: '#B0302A' });
+      text([sumOff[0] / sumOff[2], sumOff[1] / sumOff[2], 0.12], 'baki ' + (fd - fn), { sz: 11, dy: -12, dx: 16, c: '#6A2FD1' });
+      text([TW / 2, TH, 0], fn + ' : ' + (fd - fn) + '   ·   ' + fn + '/' + fd, { sz: 12, dy: 26, mono: true });
+    } else if (kind === 'geo') {
+      label = 'Bentuk 3D: kubus, silinder, piramid dan kon.';
+      plane(-0.5, -0.5, 7, 4.5, '#D2F5F0', false);
+      box(0.3, 0.3, 0, 1.8, 1.8, 1.8, CORAL); cyl(4, 1.2, 0.9, 2.2, BLUE); pyr(1.2, 2.6, 1.6, 2.2, YEL); cone(5, 3.4, 0.8, 2.2, PINK);
+      text([1.2, 1.2, 2.1], 'kubus', { sz: 11 }); text([4, 1.2, 2.5], 'silinder', { sz: 11 }); text([2, 3.4, 2.5], 'piramid', { sz: 11 }); text([5, 3.4, 2.5], 'kon', { sz: 11 });
+    } else if (kind === 'tri') {
+      label = 'Tanjakan segi tiga bersudut tegak dengan sudut θ, hipotenus, sisi bertentangan dan bersebelahan.';
+      plane(-0.6, -0.6, 6.2, 2.4, '#E3FAF6', false);
+      var L5 = 5, H3 = 3, D = 1.6;
+      solid([
+        [[0, 0, 0], [L5, 0, H3], [L5, D, H3], [0, D, 0]], [[L5, 0, 0], [L5, D, 0], [L5, D, H3], [L5, 0, H3]],
+        [[0, D, 0], [L5, D, 0], [L5, D, H3]], [[0, 0, 0], [L5, 0, 0], [L5, 0, H3]], [[0, 0, 0], [L5, 0, 0], [L5, D, 0], [0, D, 0]]
+      ], MINT, [L5 * 0.66, D / 2, H3 / 3]);
+      shadow([[0, 0, 0], [L5, 0, 0], [L5, D, 0], [0, D, 0]]);
+      pl([[L5 - 0.4, D + 0.01, 0], [L5 - 0.4, D + 0.01, 0.4], [L5, D + 0.01, 0.4]], INK, 1.6, { L: 2.6 });
+      pl(curve(function (t) { var u = t * Math.atan2(H3, L5); return [0.9 * Math.cos(u), D + 0.01, 0.9 * Math.sin(u)]; }, 12), CORAL, 2.2, { L: 2.6 });
+      sph(3.2, D / 2, 3.2 * H3 / L5 + 0.55, 0.5, CORAL, { shadow: false });
+      text([0.9, D, 0], 'θ', { sz: 15, dy: -3 });
+      text([2.4, D, 1.5], 'hipotenus', { sz: 11, dx: -24, dy: -4 });
+      text([L5, D, 1.5], 'bertentangan', { sz: 11, dx: 40 });
+      text([2.5, D, 0], 'bersebelahan', { sz: 11, dy: 16 });
+    } else if (kind === 'vec') {
+      label = 'Paksi x, y, z dengan vektor a, b dan paduan a + b.';
+      line([0, 0, 0], [4, 0, 0], INK, 1.8, { ar: true, L: 1 }); line([0, 0, 0], [0, 3.4, 0], INK, 1.8, { ar: true, L: 1 }); line([0, 0, 0], [0, 0, 3], INK, 1.8, { ar: true, L: 1 });
+      text([4.4, 0, 0], 'x', { sz: 13 }); text([0, 3.8, 0], 'y', { sz: 13 }); text([0, 0, 3.4], 'z', { sz: 13 });
+      var va = [3, 0, 1], vb = [0, 2.5, 1.4], vab = [3, 2.5, 2.4];
+      face([[0, 0, 0], va, vab, vb], VIO, { flat: true, fo: 0.18, L: 1.2, st: false });
+      line(va, vab, BLUE, 1.6, { da: '4 4', L: 1.3 }); line(vb, vab, CORAL, 1.6, { da: '4 4', L: 1.3 });
+      line([0, 0, 0], va, CORAL, 4, { ar: true, L: 1.5 }); line([0, 0, 0], vb, BLUE, 4, { ar: true, L: 1.5 }); line([0, 0, 0], vab, VIO, 4.5, { ar: true, L: 1.6 });
+      sph(va[0], va[1], va[2], 0.17, CORAL, { shadow: false }); sph(vb[0], vb[1], vb[2], 0.17, BLUE, { shadow: false }); sph(vab[0], vab[1], vab[2], 0.2, VIO, { shadow: false });
+      text(va, 'a', { sz: 15, dx: 10, c: '#C93F3F' }); text(vb, 'b', { sz: 15, dx: -10, c: '#2A64C4' }); text(vab, 'a + b', { sz: 14, dy: -10, c: '#6A2FD1' });
+    } else if (kind === 'coo') {
+      label = 'Satah koordinat dengan titik A(1, 1), B(5, 4), titik tengah M, Δx dan Δy.';
+      plane(-0.4, -0.4, 6.4, 5.4, '#DCEBFF', true);
+      line([0, 0, 0], [6.2, 0, 0], INK, 1.8, { ar: true, L: 1.5 }); line([0, 0, 0], [0, 5.2, 0], INK, 1.8, { ar: true, L: 1.5 });
+      line([1, 1, 0], [5, 1, 0], MINT, 1.8, { da: '4 4', L: 1.5 }); line([5, 1, 0], [5, 4, 0], MINT, 1.8, { da: '4 4', L: 1.5 });
+      line([1, 1, 0], [5, 4, 0], CORAL, 4, { L: 1.6 });
+      sph(1, 1, 0.4, 0.4, BLUE); sph(5, 4, 0.4, 0.4, BLUE); sph(3, 2.5, 0.3, 0.3, YEL);
+      text([1, 1, 0.4], 'A(1, 1)', { sz: 11, dx: 28, dy: 4 }); text([5, 4, 0.4], 'B(5, 4)', { sz: 11, dx: 10, dy: 22 });
+      text([3, 2.5, 0], 'M(3, 2.5)', { sz: 11, dx: -30, dy: -8 }); text([3, 2.5, 0], 'm = 3/4', { sz: 11, dx: 34, dy: -16, mono: true }); text([3, 1, 0], 'Δx = 4', { sz: 10, dy: 14, mono: true }); text([5, 2.5, 0], 'Δy = 3', { sz: 10, dx: 46, dy: 0, mono: true });
+    } else if (kind === 'dif') {
+      label = 'Lengkung 3D dengan garis tangen dan bola pada titik sentuhan, dy/dx.';
+      plane(-0.4, -0.4, 6.4, 1.6, '#EAF2FF', false);
+      var f = function (x) { return 0.3 * (x - 3) * (x - 3) + 0.4; };
+      ribbon(f, 0, 6, 1.2, BLUE, VIO, 36);
+      var x0 = 4.6, m = 0.6 * (x0 - 3), z0 = f(x0);
+      line([x0 - 1.8, 0.6, z0 - 1.8 * m + 0.05], [x0 + 1.4, 0.6, z0 + 1.4 * m + 0.05], CORAL, 4, { L: 3 });
+      sph(x0, 0.6, z0 + 0.3, 0.42, YEL, { shadow: false });
+      line([x0, 0.6, 0], [x0, 0.6, z0], INK, 1.4, { da: '3 3', L: 2.4 });
+      text([x0 + 1.4, 0.6, z0 + 1.4 * m], 'dy/dx', { sz: 12, dx: 26, dy: 4, mono: true });
+      text([0, 1.2, f(0)], 'y = f(x)', { sz: 11, dx: -18, dy: -10, mono: true });
+    } else if (kind === 'app') {
+      label = 'Kotak terbuka dengan tinggi x dan isi padu V = x(12 − 2x)², untuk cari isi padu maksimum.';
+      plane(-0.6, -0.6, 4, 4, '#FFE1DD', false);
+      var W = 3, hb = 1.3, g = [W / 2, W / 2, hb / 2];
+      face([[0, 0, 0], [W, 0, 0], [W, W, 0], [0, W, 0]], dk(CORAL, 0.25), { g: g, sub: -100 });
+      [[[0, 0, 0], [0, W, 0], [0, W, hb], [0, 0, hb]], [[0, 0, 0], [W, 0, 0], [W, 0, hb], [0, 0, hb]], [[0, W, 0], [W, W, 0], [W, W, hb], [0, W, hb]], [[W, 0, 0], [W, W, 0], [W, W, hb], [W, 0, hb]]].forEach(function (p) { face(p, CORAL, { g: g }); });
+      text([W, W, hb / 2], 'x', { sz: 13, dx: 12, dy: 4, mono: true });
+      text([W / 2, W, 0], '12 − 2x', { sz: 11, dx: -22, dy: 18, mono: true });
+      text([W / 2, 0, hb], 'V = x(12 − 2x)²', { sz: 12, dy: -26, mono: true });
+      sph(3.6, -0.2, 1.9, 0.35, YEL, { shadow: false });
+      text([3.6, -0.2, 1.9], 'maks', { sz: 11, dx: 24, dy: 4 });
+    } else if (kind === 'int') {
+      label = 'Bar di bawah lengkung yang menghampiri luas, ∫ f(x) dx.';
+      plane(-0.4, -0.4, 6.4, 1.6, '#FFF6DC', false);
+      var gx = function (x) { return 0.12 * x * x + 0.5; };
+      for (var k = 0; k < 10; k++) { var bx = 0.1 + k * 0.58; box(bx, 0, 0, 0.5, 1.2, gx(bx + 0.25), k % 2 === 0 ? YEL : ORG); }
+      pl(curve(function (t) { return [6 * t, 1.2, gx(6 * t)]; }, 60), VIO, 3, { L: 3 });
+      text([2.2, 1.2, 3.2], '∫ f(x) dx', { sz: 14, mono: true });
+      text([0, 1.2, 0], 'a', { sz: 12, dy: 16, mono: true }); text([6, 1.2, 0], 'b', { sz: 12, dy: 16, mono: true });
+    } else if (kind === 'ode') {
+      label = 'Medan cerun dengan lengkung penyelesaian dy/dx = ky.';
+      plane(-0.3, -0.3, 6.3, 4.3, '#F6ECFF', true);
+      for (var ii = 0; ii < 7; ii++) for (var jj = 0; jj < 5; jj++) { var sl = 0.3 * jj, Ls = 0.38 / Math.sqrt(1 + sl * sl); line([ii - Ls, jj - sl * Ls, 0], [ii + Ls, jj + sl * Ls, 0], dk(VIO, 0.2), 1.6, { L: 1 }); }
+      pl(curve(function (t) { return [6 * t, 0.5 * Math.exp(1.8 * t), 0]; }, 60), CORAL, 4, { L: 1.5 });
+      sph(6, 0.5 * Math.exp(1.8), 0.35, 0.4, YEL);
+      pl(curve(function (t) { return [3.5 * t, 1.4 * Math.exp(1.05 * t), 0]; }, 40), BLUE, 3.5, { L: 1.5 });
+      sph(0, 0.5, 0.3, 0.25, CORAL); sph(0, 1.4, 0.3, 0.25, BLUE);
+      text([6, 3, 0], 'dy/dx = ky', { sz: 12, dx: -10, dy: 26, mono: true });
+    } else if (kind === 'sta') {
+      label = 'Histogram 3D dan sebiji dadu, P(A) = n(A)/n(S).';
+      plane(-0.5, -0.5, 6.4, 3.8, '#FDE6F3', false);
+      [0.8, 1.6, 2.6, 1.9, 1].forEach(function (h, i) { box(i * 1.1, 0, 0, 0.9, 0.9, h, self.mix(PINK, VIO, i / 4)); });
+      box(3.4, 2, 0, 1.3, 1.3, 1.3, '#FFFFFF');
+      [[3.75, 2.35], [4.35, 2.35], [4.05, 2.65], [3.75, 2.95], [4.35, 2.95]].forEach(function (q) { face(ring(q[0], q[1], 1.31, 0.11, 12), INK, { flat: true, g: [4.05, 2.65, 0.65], sub: 100, st: false }); });
+      pl(curve(function (t) { var x = -0.3 + 5.4 * t; return [x, 0.45, 2.9 * Math.exp(-(x - 2.65) * (x - 2.65) / 1.6) + 0.2]; }, 40), CORAL, 3, { L: 3 });
+      text([1, 2.6, 0], 'P(A) = n(A)/n(S)', { sz: 11, dy: 14, mono: true });
+    }
+
+    var pts = [];
+    P.forEach(function (q) {
+      if (q.t === 'f' || q.t === 'p') pts = pts.concat(q.p);
+      else if (q.t === 'l') { pts.push(q.a); pts.push(q.b); }
+      else pts.push(q.p);
+    });
+    var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    pts.forEach(function (p) { for (var i = 0; i < 3; i++) { mn[i] = Math.min(mn[i], p[i]); mx[i] = Math.max(mx[i], p[i]); } });
+    return { prims: P, label: label, center: [(mn[0] + mx[0]) / 2, (mn[1] + mx[1]) / 2, (mn[2] + mx[2]) / 2] };
+  }
+
+  project(prims, center, a, e) {
+    var self = this, INK = '#24123F', S = 20;
+    var ca = Math.cos(a), sa = Math.sin(a), ce = Math.cos(e), se = Math.sin(e);
+    var bb = [1e9, 1e9, -1e9, -1e9], gb = [1e9, 1e9, -1e9, -1e9];
+    function grow(x, y, r, lab) { r = r || 0; if (!lab) { gb[0] = Math.min(gb[0], x - r); gb[1] = Math.min(gb[1], y - r); gb[2] = Math.max(gb[2], x + r); gb[3] = Math.max(gb[3], y + r); } bb[0] = Math.min(bb[0], x - r); bb[1] = Math.min(bb[1], y - r); bb[2] = Math.max(bb[2], x + r); bb[3] = Math.max(bb[3], y + r); }
+    function Pj(p) {
+      var x = p[0] - center[0], y = p[1] - center[1], z = p[2] - center[2];
+      var x1 = x * ca - y * sa, y1 = x * sa + y * ca;
+      return [x1 * S, -(z * ce - y1 * se) * S, y1 * ce + z * se];
+    }
+    function Nv(n) {
+      var x1 = n[0] * ca - n[1] * sa, y1 = n[0] * sa + n[1] * ca;
+      return [x1, n[2] * ce - y1 * se, y1 * ce + n[2] * se];
+    }
+    function f1(v) { return Math.round(v * 10) / 10; }
+    function avg(ps) { var s = 0; ps.forEach(function (q) { s += q[2]; }); return s / ps.length; }
+    var items = [], labels = [];
+    prims.forEach(function (q) {
+      if (q.t === 'f') {
+        var nv = Nv(q.n);
+        if (q.cull && nv[2] <= 0.002) return;
+        if (!q.cull && nv[2] < 0) nv = [-nv[0], -nv[1], -nv[2]];
+        var col = q.c;
+        if (!q.flat) {
+          var dot = -0.35 * nv[0] + 0.55 * nv[1] + 0.76 * nv[2];
+          col = dot > 0.72 ? self.mix(q.c, '#FFFFFF', Math.min(0.45, (dot - 0.72) * 1.5)) : self.mix(q.c, '#000000', (0.72 - Math.max(dot, -0.2)) * 0.5);
+        }
+        var ps = q.p.map(Pj);
+        ps.forEach(function (p) { grow(p[0], p[1]); });
+        items.push({ L: q.L, g: q.g ? Pj(q.g)[2] : avg(ps), o: avg(ps) + q.sub, d: 'M' + ps.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join(' L') + ' Z', f: col, fo: q.fo, s: q.st ? INK : 'none', w: 1.2, so: 0.5, da: 'none' });
+      } else if (q.t === 'l') {
+        var A = Pj(q.a), B = Pj(q.b), dep = q.g ? Pj(q.g)[2] : (A[2] + B[2]) / 2;
+        grow(A[0], A[1]); grow(B[0], B[1]);
+        items.push({ L: q.L, g: dep, o: dep + (q.sub || 0), d: 'M' + f1(A[0]) + ' ' + f1(A[1]) + ' L' + f1(B[0]) + ' ' + f1(B[1]), f: 'none', fo: 1, s: q.c, w: q.w, so: 1, da: q.da });
+        if (q.ar) {
+          var ang = Math.atan2(B[1] - A[1], B[0] - A[0]), Lh = q.w * 3.2 + 3;
+          if (Math.hypot(B[0] - A[0], B[1] - A[1]) > Lh) {
+            var h1 = [B[0] - Lh * Math.cos(ang - 0.45), B[1] - Lh * Math.sin(ang - 0.45)], h2 = [B[0] - Lh * Math.cos(ang + 0.45), B[1] - Lh * Math.sin(ang + 0.45)];
+            items.push({ L: q.L, g: dep, o: dep + 0.001, d: 'M' + f1(B[0]) + ' ' + f1(B[1]) + ' L' + f1(h1[0]) + ' ' + f1(h1[1]) + ' L' + f1(h2[0]) + ' ' + f1(h2[1]) + ' Z', f: q.c, fo: 1, s: 'none', w: 0, so: 0, da: 'none' });
+          }
+        }
+      } else if (q.t === 'p') {
+        var pp = q.p.map(Pj);
+        pp.forEach(function (p) { grow(p[0], p[1]); });
+        var dp = q.g ? Pj(q.g)[2] : avg(pp);
+        items.push({ L: q.L, g: dp, o: dp, d: 'M' + pp.map(function (p) { return f1(p[0]) + ' ' + f1(p[1]); }).join(' L'), f: 'none', fo: 1, s: q.c, w: q.w, so: q.so, da: 'none' });
+      } else if (q.t === 's') {
+        var C = Pj(q.p), r = q.r * S, ds = q.g ? Pj(q.g)[2] : C[2];
+        grow(C[0], C[1], r);
+        items.push({ L: q.L, g: ds + 0.01, o: ds, d: 'M' + f1(C[0] - r) + ' ' + f1(C[1]) + ' a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(2 * r) + ' 0 a' + f1(r) + ' ' + f1(r) + ' 0 1 0 ' + f1(-2 * r) + ' 0 Z', f: 'url(#sg' + q.c.slice(1) + ')', fo: 1, s: 'none', w: 0, so: 0, da: 'none' });
+      } else if (q.t === 't') {
+        var T = Pj(q.p), tx = T[0] + q.dx, ty = T[1] + q.dy;
+        var tw = q.s.length * q.sz * (q.ff.indexOf('Mono') >= 0 ? 0.62 : 0.56) + 12;
+        grow(tx - tw / 2, ty - q.sz, 0, true); grow(tx + tw / 2, ty + 4, 0, true);
+        labels.push({ x: f1(tx), y: f1(ty), s: q.s, sz: q.sz, ff: q.ff, c: q.c, rx: f1(tx - tw / 2), ry: f1(ty - q.sz * 0.8 - 4), rw: f1(tw), rh: q.sz + 8 });
+      }
+    });
+    items.sort(function (m, n) { return m.L - n.L || m.g - n.g || m.o - n.o; });
+    var pw = (bb[2] - bb[0]) * 0.08 + 6, ph = (bb[3] - bb[1]) * 0.08 + 6;
+    return { items: items, labels: labels, gb: gb, bb: bb, vb: f1(bb[0] - pw) + ' ' + f1(bb[1] - ph) + ' ' + f1(bb[2] - bb[0] + 2 * pw) + ' ' + f1(bb[3] - bb[1] + 2 * ph) };
+  }
+
+  renderVals() {
+    var self = this, kind = this.props.kind || 'alg';
+    var ratio = parseFloat(this.props.ratio) || 1.6, key = kind + '|' + ratio, isAri = kind === 'ari';
+    var pkey = key + '|' + (isAri ? this.state.fi : '');
+    if (this.primKey !== pkey) {
+      var sc0 = this.scene(kind);
+      this.prims = sc0.prims; this.label = sc0.label; this.primKey = pkey;
+    }
+    if (this.kindBuilt !== (isAri ? pkey : key)) {
+      this.kindBuilt = isAri ? pkey : key;
+      this.center = sc0.center;
+      var g = this.project(this.prims, this.center, this.A0, this.E0).bb;
+      var cx = (g[0] + g[2]) / 2, cy = (g[1] + g[3]) / 2, hw = (g[2] - g[0]) / 2 * 1.06 + 4, hh = (g[3] - g[1]) / 2 * 1.06 + 4;
+      var top = kind === 'hero' ? 0.04 : isAri ? 0.34 : 0.15, bot = isAri ? 0.3 : 0.19;
+      var W = 2 * hw, H = 2 * hh / (1 - top - bot);
+      if (W / H < ratio) W = H * ratio; else H = W / ratio;
+      var x0 = cx - W / 2, y0 = cy - H * (1 + top - bot) / 2;
+      this.vb = x0.toFixed(1) + ' ' + y0.toFixed(1) + ' ' + W.toFixed(1) + ' ' + H.toFixed(1);
+      this.box = [x0, y0, W, H];
+    }
+    var r = this.project(this.prims, this.center, this.state.a, this.state.e);
+    var spin = this.state.spin, FRc = this.FRACS[this.state.fi], cn = FRc[0], cd = FRc[1];
+    var dec = String(Math.round(cn / cd * 1000) / 1000), pct = Math.round(cn / cd * 1000) / 10, h100 = Math.round(cn / cd * 100);
+    var g2 = this.gcd(cn, cd - cn), rA = cn / g2, rB = (cd - cn) / g2, frs = cn + '/' + cd, rat = rA + ' : ' + rB;
+    var steps = {
+      pec: frs + ' → ' + cn + ' ÷ ' + cd + ' = ' + dec + ' → × 100 = ' + pct + '% → ' + rat,
+      per: dec + ' → ' + h100 + '/100 = ' + frs + ' → × 100 = ' + pct + '% → ' + rat,
+      pct: pct + '% → ' + h100 + '/100 = ' + frs + ' = ' + dec + ' → ' + rat,
+      nis: rat + ' → ' + rA + '/(' + rA + ' + ' + rB + ') = ' + frs + ' = ' + dec + ' = ' + pct + '%'
+    };
+    var forms = [['pec', 'Pecahan', frs, '#FF6B6B', '#FFE1DD'], ['per', 'Perpuluhan', dec, '#4D96FF', '#DCEBFF'], ['pct', 'Peratus', pct + '%', '#2EC4B6', '#D2F5F0'], ['nis', 'Nisbah', rat, '#9B5DE5', '#EDE2FB']].map(function (f) {
+      var on = self.state.src === f[0];
+      return {
+        name: f[1], val: f[2], pressed: on ? 'true' : 'false',
+        pick: function () { self.setState({ src: f[0] }); },
+        style: 'flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px 4px; border-radius: 10px; border: 2px solid #24123F; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: #24123F; background: ' + (on ? f[3] + '; box-shadow: 2px 2px 0 #24123F; transform: translateY(-1px)' : f[4])
+      };
+    });
+    return {
+      items: r.items,
+      labels: r.labels.map(function (t) {
+        var b = self.box;
+        return {
+          s: t.s,
+          style: 'position: absolute; left: ' + ((t.x - b[0]) / b[2] * 100).toFixed(2) + '%; top: ' + ((t.y - t.sz * 0.35 - b[1]) / b[3] * 100).toFixed(2) + '%; transform: translate(-50%, -50%); white-space: nowrap; font-family: ' + t.ff + '; font-weight: 700; font-size: max(10px, ' + (t.sz * 0.85 / b[2] * 100).toFixed(2) + 'cqw); line-height: 1.15; color: ' + t.c + '; background: rgba(255, 255, 255, 0.94); border: 1.5px solid #24123F; border-radius: 7px; padding: 0.15em 0.45em'
+        };
+      }),
+      vb: this.vb,
+      label: this.label,
+      showHint: this.state.hint && !isAri,
+      isAri: isAri,
+      forms: forms,
+      steps: steps[this.state.src],
+      minus: function () { if (self.state.fi > 0) self.setState({ fi: self.state.fi - 1 }); },
+      plus: function () { if (self.state.fi < self.FRACS.length - 1) self.setState({ fi: self.state.fi + 1 }); },
+      spinning: spin,
+      notSpinning: !spin,
+      spinOn: spin ? 'true' : 'false',
+      spinStyle: 'width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s; color: #24123F; background: ' + (spin ? '#FFC93C' : '#FFFFFF'),
+      down: function (ev) {
+        try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (err) {}
+        self.drag = { x: ev.clientX, y: ev.clientY, a: self.state.a, e: self.state.e };
+        if (self.state.hint) self.setState({ hint: false });
+      },
+      move: function (ev) {
+        var d = self.drag;
+        if (!d) return;
+        self.setState({ a: d.a - (ev.clientX - d.x) * 0.012, e: Math.max(0.08, Math.min(1.45, d.e + (ev.clientY - d.y) * 0.01)) });
+      },
+      up: function () { self.drag = null; },
+      reset: function () { self.setState({ a: self.A0, e: self.E0 }); },
+      toggleSpin: function () { if (self.timer) self.stopSpin(); else self.startSpin(true); }
+    };
+  }
+}
+</script>
+<script>DCBoot(["Main","Model3D"],"Main");</script>
+</body>
+</html>
