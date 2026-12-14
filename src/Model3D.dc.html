@@ -15,7 +15,7 @@ body{margin:0}
 </style>
 </helmet>
 <div style="position: absolute; inset: 0; min-height: 160px; container-type: size; font-family: Fredoka, sans-serif; color: #24123F">
-<svg role="img" aria-label="{{ label }}" viewBox="{{ vb }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; overflow: visible">
+<svg role="img" tabindex="0" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home" aria-label="{{ label }} Guna kekunci anak panah untuk pusing; Home untuk reset." onKeyDown="{{ rotateKey }}" viewBox="{{ vb }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; overflow: visible">
 <defs>
 <radialGradient id="sg4D96FF" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#68A6FF"></stop><stop offset="1" stop-color="#3262A6"></stop></radialGradient>
 <radialGradient id="sgFF6B6B" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#FF8181"></stop><stop offset="1" stop-color="#A64646"></stop></radialGradient>
@@ -81,10 +81,14 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    if (this.props.spin === true || this.props.spin === 'true') this.startSpin(false);
+    this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.motionChanged = () => { if (this.motionQuery.matches) this.stopSpin(); };
+    this.motionQuery.addEventListener('change', this.motionChanged);
+    if (!this.motionQuery.matches && (this.props.spin === true || this.props.spin === 'true')) this.startSpin(false);
   }
 
   componentWillUnmount() {
+    if (this.motionQuery) this.motionQuery.removeEventListener('change', this.motionChanged);
     if (this.timer) clearInterval(this.timer);
   }
 
@@ -499,6 +503,14 @@ class Component extends DCLogic {
       notSpinning: !spin,
       spinOn: spin ? 'true' : 'false',
       spinStyle: 'width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 2px solid #24123F; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform .15s; color: #24123F; background: ' + (spin ? '#FFC93C' : '#FFFFFF'),
+      rotateKey: function (ev) {
+        var deltas = { ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, -0.1], ArrowDown: [0, 0.1] };
+        if (ev.key !== 'Home' && !deltas[ev.key]) return;
+        ev.preventDefault();
+        self.stopSpin();
+        var d = deltas[ev.key];
+        self.setState(ev.key === 'Home' ? { a: self.A0, e: self.E0, hint: false } : { a: self.state.a + d[0], e: Math.max(0.08, Math.min(1.45, self.state.e + d[1])), hint: false });
+      },
       down: function (ev) {
         try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (err) {}
         self.drag = { x: ev.clientX, y: ev.clientY, a: self.state.a, e: self.state.e };

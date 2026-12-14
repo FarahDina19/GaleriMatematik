@@ -4,7 +4,7 @@ Modul pembelajaran matematik interaktif untuk pelajar diploma TVET (DUM10092 · 
 
 **Laman:** https://farahdina19.github.io/GaleriMatematik/
 
-Setiap kad membuka aplikasi topik di repo GitHub masing-masing. Pendekatan: CVA (Konkrit → Visual → Abstrak), 4 Aras, input formula, jalan kerja penuh.
+Setiap kad membuka aplikasi topik di repo GitHub masing-masing. Pendekatan: CVA (Konkrit → Visual → Abstrak), aras mengikut modul, input formula, jalan kerja penuh.
 
 ## Kemas kini galeri
 

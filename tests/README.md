@@ -1,0 +1,1 @@
+Run `npm ci`, then `npx playwright install chromium`, then `npm test`. Tests use /usr/bin/chromium when present, or the Playwright-managed Chromium otherwise. Set CHROMIUM_PATH to override the executable. Tests serve local HTML over a temporary loopback HTTP server and block font downloads.
