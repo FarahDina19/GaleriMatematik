@@ -17,7 +17,7 @@ html=f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Galeri Matematik Interaktif · Pn. Farah Ardina</title>
-<meta name="description" content="Modul pembelajaran matematik interaktif untuk pelajar diploma TVET: CVA, 4 Aras, input formula dan jalan kerja penuh.">
+<meta name="description" content="Modul pembelajaran matematik interaktif untuk pelajar diploma TVET: CVA, aras mengikut modul, input formula dan jalan kerja penuh.">
 {hm}
 {h3}
 </head>
