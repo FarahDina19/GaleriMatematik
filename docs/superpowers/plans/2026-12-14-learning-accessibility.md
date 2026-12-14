@@ -18,4 +18,5 @@ Empty and malformed numeric input must not score. Comma decimals must remain acc
 - [x] Run `node --test tests/*.test.cjs`; confirm expected failures.
 - [x] Apply the scoped source changes; rebuild gallery from templates.
 - [x] Run the full regression command, check page errors and inspect changed layouts.
-- [x] Review diff, commit, push review branch and create draft PR.
+- [x] Review diff and commit tested fixes.
+- [ ] Push review branch and create draft PR (blocked by GitHub HTTP 403).
